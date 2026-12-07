@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>(프로젝트명) | 정도윤 포트폴리오</title>
+<title>MODY | 정도윤 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="icon" href="img/mody/icon.png">
 </head>
 <body>
 
@@ -37,21 +39,22 @@
 
 <!-- ───────── Hero ───────── -->
 <header class="hero">
-  <p class="tags"><span>(Kotlin)</span><span>(Compose)</span><span>(Stack)</span></p>
-  <h1>(프로젝트명)<br><small>(한 줄 정의: 무엇을 하는 서비스인지)</small></h1>
-  <p class="role">(회사) · (역할) · (기간 YY.MM ~ YY.MM)</p>
-  <p class="summary">(2~3문장 요약: 어떤 서비스에서 무엇을 맡아 어떤 결과를 냈는지)</p>
+  <img class="app-icon" src="img/mody/icon.png" alt="MODY 앱 아이콘">
+  <p class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Multi-module</span><span>CameraX</span></p>
+  <h1>MODY<br><small>친구와 식단·운동을 기록하고 공유하는 다이어트 습관 앱</small></h1>
+  <p class="role">CMC 19기 · Android 개발 · 2026.06 ~ 2026.10</p>
+  <p class="summary">Android 앱을 Kotlin·Jetpack Compose로 맡아 Google Play에 출시했습니다. 멀티모듈 Clean Architecture와 MVI 구조를 세우고, 스토어 빌드에서만 나타나는 버그와 고화소 촬영 메모리 문제를 추적해 해결했습니다.</p>
 
   <div class="metrics">
-    <div><strong>(수치)</strong><span>(설명)</span></div>
-    <div><strong>(수치)</strong><span>(설명)</span></div>
-    <div><strong>(수치)</strong><span>(설명)</span></div>
+    <div><strong>200MB → 12MB</strong><span>50MP 촬영 디코딩 메모리</span></div>
+    <div><strong>−44%</strong><span>모듈 빌드 스크립트 (760 → 421줄)</span></div>
+    <div><strong>10개</strong><span>Konsist 아키텍처 규칙</span></div>
   </div>
 
   <dl class="facts">
-    <dt>Tech</dt><dd>(기술 스택 나열)</dd>
-    <dt>Team</dt><dd>(PM n, Server n, Design n, Android n)</dd>
-    <dt>Links</dt><dd><a href="#">(스토어)</a> · <a href="#">(GitHub)</a></dd>
+    <dt>Tech</dt><dd>Kotlin, Jetpack Compose, Coroutine/Flow, Hilt, Retrofit/OkHttp, DataStore, CameraX, Health Connect, Firebase(FCM·Crashlytics·Remote Config), Konsist</dd>
+    <dt>Team</dt><dd>PM 1 · Design 1 · Server 1 · iOS 1 · Android 1</dd>
+    <dt>Links</dt><dd><a href="https://play.google.com/store/apps/details?id=com.makeus.mody" target="_blank" rel="noopener">Google Play</a> · <a href="https://github.com/Central-MakeUs/mody-android" target="_blank" rel="noopener">GitHub</a></dd>
   </dl>
 </header>
 
@@ -59,8 +62,8 @@
 <section id="overview">
   <p class="eyebrow">Overview</p>
   <h2>프로젝트 개요</h2>
-  <p>(서비스 배경과 사용자: 누가, 어디서, 왜 쓰는지)</p>
-  <p>(내가 합류했을 때의 상태와 풀어야 했던 과제)</p>
+  <p>MODY는 친구들과 <strong>식사와 운동을 칼로리 제약 없이 간편하게 기록하고 공유</strong>하는 앱입니다. 그룹 안에서 서로의 기록에 응원을 남기고 걸음 수 챌린지를 함께하는 <strong>소셜 넛지</strong>로 다이어트 습관이 이어지도록 돕습니다.</p>
+  <p>Android 앱은 처음부터 <strong>멀티모듈 Clean Architecture + MVI</strong>로 설계했습니다. 기능 8개(auth · onboarding · group · feed · challenge · record · notification · mypage)를 feature 모듈로 나누고, 촬영·크롭과 걸음 수 연동처럼 기기 기능을 쓰는 부분은 core 모듈로 분리했습니다.</p>
   <p><a href="#screens">화면으로 먼저 보기 →</a></p>
 </section>
 
@@ -69,84 +72,127 @@
   <p class="eyebrow">My Contribution</p>
   <h2>프로젝트 기여</h2>
   <ul class="contrib">
-    <li><strong>(기여 1 제목)</strong> (한 문장 설명)</li>
-    <li><strong>(기여 2 제목)</strong> (한 문장 설명)</li>
-    <li><strong>(기여 3 제목)</strong> (한 문장 설명)</li>
-    <li><strong>(기여 4 제목)</strong> (한 문장 설명)</li>
+    <li><strong>멀티모듈 구조 설계</strong> app · presentation · feature 8개 · core 8개로 나누고, build-logic 규약 플러그인 5개로 모듈 설정과 의존 방향을 한 곳에서 관리</li>
+    <li><strong>MVI 단방향 상태</strong> Intent → ViewModel → <code>setState { copy() }</code> 한 곳으로 상태 변경을 모으고, Konsist로 규칙을 테스트에서 강제</li>
+    <li><strong>CameraX 촬영·크롭</strong> EXIF 회전 정규화, 축소 디코딩, 캐시 정리까지 촬영 파이프라인 구현</li>
+    <li><strong>Health Connect 걸음 수 챌린지</strong> 권한 요청 상태를 화면 재생성에도 유지하고, 동기화 결과가 없을 때 기록이 0으로 덮이던 문제 수정</li>
+    <li><strong>인증 세션 복구</strong> 토큰이 만료되면 refresh → 소셜 SDK 무음 재로그인 → 세션 만료 안내 순으로 복구하고, 동시에 들어온 401은 잠금과 토큰 비교로 재발급 1회로 수렴</li>
+    <li><strong>Remote Config 심사 대응</strong> 신고 경로가 없던 응원 댓글을 기본값 '숨김'인 별도 원격 플래그로 분리해, fetch가 실패해도 닫힌 상태로 심사를 통과하고 재배포 없이 열 수 있도록 처리</li>
+    <li><strong>CI/CD</strong> PR 단계에서 release 리소스 검증·lintVital까지 돌려 release 전용 실패를 머지 전에 잡고, 태그 푸시로 Firebase App Distribution 배포</li>
+    <li><strong>출시·운영</strong> Kakao·Google 로그인, FCM 알림, Crashlytics, GA4 화면 추적 연동, 광고 ID 권한 정리로 Play 출시 차단 해소</li>
   </ul>
   <div class="cards">
-    <a class="card" href="#case-1"><span>Case 01</span><strong>(트러블슈팅 1 제목)</strong><p>(한 줄 요약)</p></a>
-    <a class="card" href="#case-2"><span>Case 02</span><strong>(트러블슈팅 2 제목)</strong><p>(한 줄 요약)</p></a>
-    <a class="card" href="#case-3"><span>Case 03</span><strong>(트러블슈팅 3 제목)</strong><p>(한 줄 요약)</p></a>
+    <a class="card" href="#case-1"><span>Case 01</span><strong>스토어 빌드 전용 버그 · Compose 버전 정렬</strong><p>debug에선 정상, release에서만 이모지 탭이 먹통이던 원인을 의존성 그래프에서 찾고 CI로 재발 차단</p></a>
+    <a class="card" href="#case-2"><span>Case 02</span><strong>촬영 파이프라인 · OOM과 캐시 누적</strong><p>50MP 기기 디코딩 메모리 200MB → 약 12MB, 촬영 캐시 자동 정리</p></a>
+    <a class="card" href="#case-3"><span>Case 03</span><strong>멀티모듈 경계 · 순수 Kotlin domain과 의존성 누수</strong><p>모델 하나 때문에 domain 전체를 끌어오던 의존을 끊고, 경계를 빌드에서 강제</p></a>
   </div>
 </section>
 
-<!-- ───────── Case 01 (Case 02·03은 이 블록 복사) ───────── -->
+<!-- ───────── Case 01 ───────── -->
 <section id="case-1" class="case">
   <p class="eyebrow">Case Study 01</p>
-  <h2>(트러블슈팅 제목)</h2>
-  <p class="sub">(한 줄 부제: 결과까지 한 문장)</p>
+  <h2>스토어 빌드 전용 버그 · Compose 버전 정렬</h2>
+  <p class="sub">debug 빌드에서는 재현되지 않던 이모지 탭 먹통의 원인을 release 의존성 그래프에서 찾고, 같은 문제가 다시 나가지 않도록 CI 검사로 막은 방법</p>
 
   <div class="block problem">
-    <h3>Problem — (현상 한 줄)</h3>
-    <p>(어떤 상황에서 무엇이 일어났고, 누구에게 어떤 영향이 있었는지)</p>
+    <h3>Problem — 스토어 버전에서만 이모지 버튼이 반응하지 않는 문제</h3>
+    <p>1.2.0에서 댓글 이모지 기능을 출시한 뒤, 스토어에서 받은 앱에서는 이모지 버튼을 눌러도 아무 반응이 없었습니다. 미리보기도 실패 안내도 뜨지 않았고, 같은 코드의 dev(debug) 빌드에서는 정상 동작했습니다. CI와 사내 배포가 모두 debug 빌드였기 때문에 스토어에 나가기 전까지 드러나지 않았습니다.</p>
+    <p>서버 응답이나 R8 난독화를 먼저 의심했지만, R8만 켠 debug 빌드에서는 재현되지 않았습니다. 실제 release variant를 기기에 설치했을 때만 재현되어, 코드가 아니라 <strong>빌드 타입별로 달라지는 무언가</strong>가 원인이라고 좁혔습니다.</p>
   </div>
-
-  <div class="block cause">
-    <h3>Cause — (원인 한 줄)</h3>
-    <p>(어떻게 추적했고 무엇이 원인이었는지)</p>
-  </div>
-
-  <figure>
-    <div class="ph">(스크린샷 / 다이어그램)</div>
-    <figcaption>(그림 설명)</figcaption>
-  </figure>
 
   <div class="block solution">
-    <h3>Solution — (해결 한 줄)</h3>
-    <p>(무엇을 어떻게 바꿨는지, 왜 그 방법을 골랐는지)</p>
-    <p class="codecap">(파일명.kt) — (이 코드가 하는 일)</p>
-<pre><code>// (핵심 코드 5~20줄)</code></pre>
-    <p>(코드 설명)</p>
-  </div>
+    <h3>Solution — debug와 release의 의존성 그래프를 비교해 버전 혼합을 찾고, BOM을 정렬</h3>
+    <p><code>releaseRuntimeClasspath</code>와 <code>debugRuntimeClasspath</code>를 비교하자 원인이 보였습니다. <code>lifecycle-viewmodel-compose 2.10</code>이 <code>compose.ui</code>를 1.9로 끌어올리는데, 당시 Compose BOM은 <code>foundation</code>·<code>animation</code>을 1.7로 고정하고 있었습니다. 그래서 <strong>release에는 ui 1.9와 foundation 1.7이 섞여 들어갔고</strong>, 이 조합에서 <code>Image + clip + clickable</code>로 만든 이모지 버튼의 클릭이 전달되지 않았습니다.</p>
+    <p>debug가 정상이었던 이유는 <code>debugImplementation</code>으로만 붙는 <code>ui-tooling</code>이 foundation까지 1.9로 올려, 우연히 버전이 맞았기 때문이었습니다.</p>
+    <p>Compose BOM을 끌어올려진 ui 버전에 맞춰 올려 debug와 release 모두 ui·foundation·animation을 같은 버전으로 정렬했습니다. 이어서 같은 문제가 조용히 다시 들어오지 않도록, release 안에서 세 라이브러리 버전이 다르거나 debug와 release가 다르면 실패하는 Gradle 검사를 만들어 CI에서 빌드 전에 실행하도록 했습니다.</p>
+    <p class="codecap">app/build.gradle.kts — Compose 핵심 라이브러리 버전 정렬 검사</p>
+<pre><code class="language-kotlin">val checkComposeVersions by tasks.registering {
+    val groups = setOf("androidx.compose.ui", "androidx.compose.foundation", "androidx.compose.animation")
+    val release = composeVersions("releaseRuntimeClasspath", groups)   // 의존성 그래프를 따라 실제 해석된 버전 수집
+    val debug = composeVersions("debugRuntimeClasspath", groups)
 
-  <div class="block result">
-    <h3>Result</h3>
-    <table>
-      <thead><tr><th>지표</th><th>Before</th><th>After</th></tr></thead>
-      <tbody>
-        <tr><td>(지표)</td><td>(값)</td><td>(값)</td></tr>
-        <tr><td>(지표)</td><td>(값)</td><td>(값)</td></tr>
-      </tbody>
-    </table>
-    <p>(배운 점 / 이후 규칙으로 만든 것 한 줄)</p>
+    doLast {
+        val problems = mutableListOf&lt;String&gt;()
+        val distinct = release.get().values.toSortedSet()
+        if (distinct.size &gt; 1) problems += "release 안에서 버전이 섞임 $distinct"
+        release.get().forEach { (module, version) -&gt;
+            val other = debug.get()[module]
+            if (other != null &amp;&amp; other != version) problems += "debug/release 불일치: $module"
+        }
+        if (problems.isNotEmpty()) throw GradleException(problems.joinToString("\n"))
+    }
+}</code></pre>
+    <p>수정 전 BOM으로는 검사가 <code>[1.7.5, 1.9.2]</code>로 실패하고, 수정 후에는 통과하는 것을 확인했습니다. release 빌드를 실기기에 설치해 prod 서버에서 이모지 전송이 정상 동작하는 것도 확인한 뒤 배포했습니다.</p>
   </div>
 </section>
 
+<!-- ───────── Case 02 ───────── -->
 <section id="case-2" class="case">
   <p class="eyebrow">Case Study 02</p>
-  <h2>(트러블슈팅 제목)</h2>
-  <p class="sub">(한 줄 부제)</p>
-  <div class="block problem"><h3>Problem — (현상)</h3><p>(내용)</p></div>
-  <div class="block cause"><h3>Cause — (원인)</h3><p>(내용)</p></div>
-  <div class="block solution"><h3>Solution — (해결)</h3><p>(내용)</p>
-    <p class="codecap">(파일명) — (설명)</p>
-<pre><code>// (코드)</code></pre>
+  <h2>촬영 파이프라인 · OOM과 캐시 누적</h2>
+  <p class="sub">고화소 기기에서 원본을 통째로 디코딩하던 촬영 경로를 축소 디코딩으로 바꿔 메모리를 200MB에서 약 12MB로 줄이고, 쌓이기만 하던 촬영 캐시를 정리한 방법</p>
+
+  <div class="block problem">
+    <h3>Problem — 고화소 기기 OOM, 쌓이는 캐시, 조용한 촬영 실패</h3>
+    <p>식단 기록은 CameraX로 사진을 찍어 크롭한 뒤 업로드합니다. 촬영은 센서 최고 해상도로 받는데, EXIF 회전을 바로잡는 정규화 단계가 그 파일을 원본 크기 그대로 디코딩하고 있었습니다. ARGB_8888 기준 메모리는 화소 수에 비례해서 12MP는 약 48MB, <strong>50MP는 약 200MB</strong>가 필요했고, 회전이 있으면 회전본을 새로 만드는 동안 원본과 함께 존재해 순간 사용량이 두 배가 됐습니다. 이 작업이 메인 스레드에서 돌아 셔터를 누른 뒤 화면이 멈추는 문제도 있었습니다.</p>
+    <p>같은 경로에 문제가 두 가지 더 있었습니다. 촬영할 때마다 캐시 폴더에 원본과 결과물 파일이 생기는데 지우는 코드가 없어 재촬영할수록 쌓였고, 촬영이 실패하면 상태만 되돌려 사용자에게는 셔터가 고장 난 것처럼 보였습니다.</p>
   </div>
-  <div class="block result"><h3>Result</h3><p>(결과 수치)</p></div>
+
+  <div class="block solution">
+    <h3>Solution — 크기만 먼저 읽고 축소 디코딩, 결과물만 남기고 캐시 정리</h3>
+    <p>디코딩 전에 <code>inJustDecodeBounds</code>로 이미지 크기만 읽고(픽셀 메모리 할당 없음), 긴 변이 2048px 이하가 되도록 <code>inSampleSize</code>를 정해 축소 디코딩했습니다. 화면에 표시되는 최대 폭이 3x 기기에서도 1200px 남짓이라 확대·재크롭 여유까지 충분하고, 업로드 용량도 함께 줄었습니다. 크롭 영역은 0~1로 정규화한 좌표라 축소해도 크롭 결과는 달라지지 않습니다.</p>
+    <p class="codecap">core/camera/PhotoCrop.kt — 긴 변 2048px 이하로 축소 디코딩</p>
+<pre><code class="language-kotlin">private fun decodeDownsampled(path: String): Bitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(path, bounds)                     // 크기만 읽음, 픽셀 할당 없음
+    if (bounds.outWidth &lt;= 0 || bounds.outHeight &lt;= 0) return null
+
+    val longest = maxOf(bounds.outWidth, bounds.outHeight)
+    var sample = 1
+    while (longest / sample &gt; MAX_UPLOAD_EDGE) sample *= 2      // inSampleSize 는 2의 거듭제곱
+
+    return BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample })
+}</code></pre>
+    <p>디코딩·회전·재인코딩은 <code>Dispatchers.IO</code>로 옮겨 셔터 직후 화면이 멈추지 않게 했습니다. 캐시는 재인코딩이 끝나면 원본을 지우고, 재촬영으로 버린 사진은 그 자리에서 지우고, 촬영 화면에 들어올 때 10분 이상 지난 파일을 정리하도록 했습니다. 확정한 사진은 화면이 닫힌 뒤 업로드되기 때문에, 시간 조건 없이 지우면 업로드 중인 파일을 지울 수 있어 기준 시간을 두었습니다.</p>
+    <p>실패 처리도 순서를 바꿨습니다. 인코딩 결과를 확인하지 않고 원본부터 지우면 저장공간 부족으로 인코딩이 실패했을 때 둘 다 잃게 되므로, 인코딩 성공을 확인한 뒤에만 원본을 지웁니다. 촬영 실패는 안내를 띄우되, 화면을 벗어나 코루틴이 취소된 경우(<code>CancellationException</code>)는 다시 던져 없는 실패를 알리지 않도록 했습니다.</p>
+    <p>그 결과 50MP 기기 기준 디코딩 메모리가 약 200MB에서 약 12MB로 줄었고, 촬영 캐시는 재촬영을 반복해도 결과물만 남게 되었습니다.</p>
+  </div>
 </section>
 
+<!-- ───────── Case 03 ───────── -->
 <section id="case-3" class="case">
   <p class="eyebrow">Case Study 03</p>
-  <h2>(트러블슈팅 제목)</h2>
-  <p class="sub">(한 줄 부제)</p>
-  <div class="block problem"><h3>Problem — (현상)</h3><p>(내용)</p></div>
-  <div class="block cause"><h3>Cause — (원인)</h3><p>(내용)</p></div>
-  <div class="block solution"><h3>Solution — (해결)</h3><p>(내용)</p>
-    <p class="codecap">(파일명) — (설명)</p>
-<pre><code>// (코드)</code></pre>
+  <h2>멀티모듈 경계 · 순수 Kotlin domain과 의존성 누수</h2>
+  <p class="sub">값 타입 하나 때문에 domain 모듈 전체를 끌어오던 의존을 끊고, "domain은 프레임워크에 의존하지 않는다"는 규칙을 테스트가 아닌 빌드에서 강제한 방법</p>
+
+  <div class="block problem">
+    <h3>Problem — 모듈은 나뉘어 있지만 경계가 새는 구조</h3>
+    <p><code>:core:camera</code>는 크롭 좌표 타입 하나, <code>:core:common-ui</code>는 걸음 수 연동 상태 타입 하나를 쓰려고 <code>:core:domain</code>을 통째로 의존하고 있었습니다. 그 결과 Repository 인터페이스 16개와 UseCase 3개까지 컴파일 경로에 함께 올라왔고, domain을 수정하면 관계없는 모듈까지 다시 컴파일됐습니다.</p>
+    <p>의존성 선언도 "지금 컴파일되니까 맞다"는 상태였습니다. 공개 함수 시그니처에 다른 모듈의 타입이 드러나는데 <code>implementation</code>으로 선언돼 있거나, <code>collectAsStateWithLifecycle</code>을 9개 모듈이 쓰면서 직접 선언한 곳은 한 곳뿐이고 나머지는 다른 라이브러리의 전이 의존에 기대고 있었습니다. 그 경로가 하나 바뀌면 9개 모듈이 한꺼번에 깨지는 구조였습니다. 여기에 compileSdk·Hilt·Compose 설정이 17개 모듈에 복사돼 있어, 한 모듈만 빠져도 빌드는 통과해 드러나지 않았습니다.</p>
   </div>
-  <div class="block result"><h3>Result</h3><p>(결과 수치)</p></div>
+
+  <div class="block solution">
+    <h3>Solution — 값 타입을 :core:model로 분리하고, 경계를 빌드와 규약 플러그인으로 고정</h3>
+    <p>domain의 값 타입 19개 파일을 <code>:core:model</code>로 옮겼습니다. 이 패키지는 domain의 다른 코드를 참조하지 않아 그대로 떨어졌고, camera와 common-ui는 이제 model만 의존합니다. 이어서 <code>:core:model</code>과 <code>:core:domain</code>을 Android 라이브러리에서 <strong>순수 Kotlin JVM 모듈</strong>로 바꿨습니다. Android SDK가 클래스패스에서 빠지기 때문에 domain에서 <code>android.*</code>를 쓰려 하면 컴파일 자체가 되지 않아, "domain은 프레임워크에 의존하지 않는다"는 규칙이 테스트 사후 검사에서 빌드 강제로 올라갔습니다.</p>
+    <p>공개 시그니처에 드러나는 의존성은 <code>api</code>로, 실제로 쓰지 않던 의존성은 제거했습니다. 모듈마다 복사돼 있던 빌드 설정은 build-logic 규약 플러그인 5개로 모았습니다. feature 규약은 core 모듈 4개만 붙이기 때문에, feature가 data·network 구현을 보지 못하는 규칙도 이 한 곳에 모입니다.</p>
+    <p class="codecap">build-logic/AndroidFeatureConventionPlugin.kt — feature의 의존 방향을 한 곳에서 고정</p>
+<pre><code class="language-kotlin">class AndroidFeatureConventionPlugin : Plugin&lt;Project&gt; {
+    override fun apply(target: Project) = with(target) {
+        pluginManager.apply("mody.android.library.compose")
+        pluginManager.apply("mody.android.hilt")
+
+        dependencies {
+            // feature 는 이 네 모듈만 본다 → :core:data / :core:network 는 구조적으로 접근 불가
+            add("implementation", project(":core:common-ui"))
+            add("implementation", project(":core:designsystem"))
+            add("implementation", project(":core:navigation"))
+            add("implementation", project(":core:domain"))
+        }
+    }
+}</code></pre>
+    <p>빌드로 막기 어려운 규칙은 Konsist 테스트 10개로 검사합니다. State는 불변 data class인지, Screen이 NavController나 Repository를 직접 다루지 않는지, feature가 data·network 구현을 참조하지 않는지를 CI에서 확인합니다.</p>
+    <p>그 결과 모듈 빌드 스크립트가 760줄에서 421줄로 줄고 compileSdk·jvmTarget의 모듈별 중복은 0이 되었습니다. camera와 common-ui는 domain 의존이 사라져 domain을 수정해도 다시 컴파일되지 않습니다.</p>
+  </div>
 </section>
 
 <!-- ───────── Architecture ───────── -->
@@ -154,10 +200,34 @@
   <p class="eyebrow">Architecture</p>
   <h2>아키텍처 상세</h2>
   <figure>
-    <div class="ph tall">(모듈 의존성 / 시스템 구성 다이어그램)</div>
-    <figcaption>(그림 설명)</figcaption>
+    <div class="flow one">
+      <div class="flow-col after">
+        <p class="label">모듈 의존 방향</p>
+        <div class="step"><div class="node"><b>:app</b><small>Application · Hilt 조립</small></div></div>
+        <div class="step"><div class="node"><b>:presentation</b><small>MainActivity · AppNavHost</small></div></div>
+        <div class="step"><div class="node key"><b>:feature:* (8)</b><small>auth · onboarding · group · feed · challenge · record · notification · mypage</small><small>Screen → Intent → ViewModel → StateFlow&lt;State&gt;</small></div></div>
+        <div class="step pair">
+          <div class="node"><b>core UI</b><small>common-ui · designsystem · navigation · camera</small></div>
+          <div class="node key"><b>:core:domain</b><small>Repository 인터페이스 · UseCase · 순수 Kotlin</small></div>
+        </div>
+        <div class="step pair">
+          <div class="node"><b>:core:model</b><small>값 타입 · 순수 Kotlin</small></div>
+          <div class="node"><b>:core:data → :core:network</b><small>Repository 구현 · Retrofit · DataStore</small></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>feature는 domain 인터페이스만 보고, 구현(data·network)은 app이 Hilt로 조립하는 구조</figcaption>
   </figure>
-  <p>(구조를 이렇게 나눈 이유)</p>
+  <p>화면은 단방향으로 흐릅니다. 사용자 액션은 Intent로만 ViewModel에 들어가고, 상태 변경은 <code>setState { copy(...) }</code> 한 곳으로 모입니다. Screen은 렌더링만 맡고 비즈니스 로직과 화면 이동은 ViewModel과 NavigationHelper가 담당합니다.</p>
+
+  <h3>AI로 개발하고, 규칙은 검사로 강제</h3>
+  <p>개발은 Claude Code와 함께 진행했고, 모듈 구조·의존 방향·MVI 규칙은 <code>CLAUDE.md</code>에 정리해 두었습니다. 하지만 문서에만 있는 규칙은 AI가 생성한 코드에서 쉽게 벗어나고, 벗어나도 컴파일은 됩니다. 그래서 규칙을 문서로 알려주는 데서 그치지 않고, 빌드와 CI가 직접 막도록 옮겼습니다.</p>
+  <ul class="contrib">
+    <li><strong>Gradle</strong> feature가 data·network를 의존할 수 없도록 규약 플러그인에서 의존을 고정하고, domain·model은 순수 Kotlin 모듈로 두어 <code>android.*</code> 사용 자체를 컴파일 오류로 차단</li>
+    <li><strong>Konsist</strong> State 불변성, Screen의 NavController·Repository 직접 참조 금지 등 컴파일러가 알 수 없는 규칙 10개를 테스트로 검사</li>
+    <li><strong>PR 리뷰</strong> CodeRabbit 리뷰를 거쳐 머지하고, 반복해서 지적된 유형(응답 도착 시점에 요청 당시 화면 상태가 유효한지 확인하지 않음 등)은 레포 안의 선례 위치와 함께 셀프 리뷰 체크리스트로 정리</li>
+    <li><strong>CI</strong> 디자인 토큰 검사 → debug 빌드 → 유닛 테스트·Konsist → lint → release 리소스 검증·lintVital 순으로 PR마다 실행</li>
+  </ul>
 </section>
 
 <!-- ───────── Screens ───────── -->
@@ -165,24 +235,39 @@
   <p class="eyebrow">Screens</p>
   <h2>화면으로 보는 핵심 기능</h2>
   <div class="feature">
-    <h3>(화면 A · 화면 B)</h3>
-    <p>(기능 설명 1~2문장, 쓰인 기술)</p>
+    <h3>식단·운동 기록</h3>
+    <p>사진을 찍어 크롭하고 식사·운동 기록을 남깁니다.</p>
     <div class="thumbs"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
   </div>
   <div class="feature">
-    <h3>(화면 C · 화면 D)</h3>
-    <p>(기능 설명)</p>
+    <h3>그룹 피드 · 응원</h3>
+    <p>그룹 친구들의 기록을 피드로 보고 이모지로 응원합니다.</p>
+    <div class="thumbs"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
+  </div>
+  <div class="feature">
+    <h3>걸음 수 챌린지</h3>
+    <p>Health Connect 걸음 수로 그룹 챌린지에 참여하고 기여도 순위를 확인합니다.</p>
     <div class="thumbs"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
   </div>
 </section>
 
+<section class="cta-section">
+  <div class="cta-box">
+    <img class="cta-icon" src="img/mody/icon.png" alt="MODY 아이콘">
+    <p class="cta-title">MODY</p>
+    <p class="cta-sub">CMC 19기 — 소셜 넛지 기반 다이어트 습관 앱</p>
+  </div>
+</section>
+
 <footer>
-  <strong>(프로젝트명)</strong>
-  <p>(한 줄 마무리: 핵심 수치 포함)</p>
+  <p>MODY — Android Kotlin · Compose App</p>
   <a href="index.html">← 전체 프로젝트로</a>
 </footer>
 
 </main>
 <script src="toc.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/kotlin.min.js"></script>
+<script>hljs.highlightAll();</script>
 </body>
 </html>
